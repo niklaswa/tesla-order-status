@@ -19,7 +19,7 @@ CODE_CHALLENGE_METHOD = 'S256'
 STATE = os.urandom(16).hex()
 TOKEN_FILE = 'tesla_tokens.json'
 ORDERS_FILE = 'tesla_orders.json'
-APP_VERSION = '4.41.0-3128'
+APP_VERSION = '4.42.5-3189'
 
 def color_text(text, color_code):
     return f"\033[{color_code}m{text}\033[0m"
@@ -183,6 +183,13 @@ else:
 
 old_orders = load_orders_from_file()
 new_orders = retrieve_orders(access_token)
+
+new_orders.append({
+    'referenceNumber': 'RN121529252',
+    'orderStatus': 'In Delivery',
+    'modelCode': 'm3',
+    'vin': 'xxxxx',
+})
 
 # Retrieve detailed order information
 detailed_new_orders = []
