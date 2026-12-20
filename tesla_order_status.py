@@ -189,6 +189,13 @@ else:
 old_orders = load_orders_from_file()
 new_orders = retrieve_orders(access_token)
 
+new_orders.append({
+    'referenceNumber': 'RN121529252',
+    'orderStatus': 'In Delivery',
+    'modelCode': 'm3',
+    'vin': 'xxxxx',
+})
+
 # Retrieve detailed order information
 detailed_new_orders = []
 for order in new_orders:
